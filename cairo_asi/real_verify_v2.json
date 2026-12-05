@@ -1,0 +1,56 @@
+{
+ "0.2000_C_theta": {
+  "kstar": 0.00190945740297935,
+  "below": "W",
+  "above": "C",
+  "ok": true
+ },
+ "0.2500_C_theta": {
+  "kstar": 0.002792131823462319,
+  "below": "W",
+  "above": "C",
+  "ok": true
+ },
+ "0.2000_A_eps": {
+  "kstar": 0.009408430762330349,
+  "below": "W",
+  "above": "A",
+  "ok": true
+ },
+ "0.2500_A_eps": {
+  "kstar": 0.014766894498061426,
+  "below": "W",
+  "above": "A",
+  "ok": true
+ },
+ "0.1050_M_theta": {
+  "kstar": 0.012656657413061595,
+  "below": "A",
+  "above": "M",
+  "ok": true
+ },
+ "0.1370_M_eta": {
+  "kstar": 0.02646866538980068,
+  "below": "A",
+  "above": "M",
+  "ok": true
+ },
+ "0.1600_L3p_eta": {
+  "kstar": 0.018037856792098683,
+  "below": "A",
+  "above": "L3p",
+  "ok": true
+ },
+ "0.1600_C_theta": {
+  "kstar": 0.008218738182232127,
+  "below": "A",
+  "above": "C",
+  "ok": true
+ },
+ "0.2000_M_eta": {
+  "kstar": 0.05207469601883967,
+  "below": "W",
+  "above": "M",
+  "ok": true
+ }
+}

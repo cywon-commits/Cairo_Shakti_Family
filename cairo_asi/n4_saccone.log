@@ -1,0 +1,14 @@
+/mnt/user-data/outputs/Cairo_Shakti_Family/cairo_asi/n4_saccone.py:43: RuntimeWarning: divide by zero encountered in log
+  y = np.log(P[:, 1]/np.maximum(P[:, 0], 1e-12)); return float(np.exp(np.interp(np.log(ratio), y, np.log(T))))
+c=376: z4 levels [    0.  8854. 13632. 36819.] K, z3 levels [   0. 1197. 4714.] K; E_A - E_C = -36.3 (point far) / -36.3 (needle far) K/island
+   T_f = 1912 K (range 1682-2104) from II/I = 0.021
+   predicted vs measured (%): III 0.4 / 0.5+-0.5, A 40.5 / 44.5+-2, B 57.2 / 53.5+-3, C 2.3 / 2+-1  [33s]
+c=450: z4 levels [    0.  3783.  5923. 16126.] K, z3 levels [   0. 1561. 6978.] K; E_A - E_C = -51.2 (point far) / -51.1 (needle far) K/island
+   T_f = 1264 K (range 1143-1347) from II/I = 0.116
+   predicted vs measured (%): III 3.6 / 4+-1, A 49.4 / 49+-3, B 50.5 / 50.5+-3, C 0.1 / 1+-1  [48s]
+c=500: z4 levels [    0.  2559.  3974. 10778.] K, z3 levels [   0. 1803. 9463.] K; E_A - E_C = -63.0 (point far) / -63.0 (needle far) K/island
+   T_f = 1181 K (range 1133-1230) from II/I = 0.323
+   predicted vs measured (%): III 13.3 / 14.5+-1.5, A 57.2 / 55.5+-3, B 42.8 / 45+-2.5, C 0.0 / 0+-0.5  [48s]
+c=600: z4 levels [   0. 1387. 2117. 5694.] K, z3 levels [    0.    21. 20278.] K; E_A - E_C = -89.4 (point far) / -89.4 (needle far) K/island
+   T_f = 1379 K (range 1313-1446) from II/I = 0.589
+   predicted vs measured (%): III 27.1 / 15+-1.5, A 64.5 / 40+-2, B 35.5 / 60+-3.5, C 0.0 / 0+-0.5  [65s]

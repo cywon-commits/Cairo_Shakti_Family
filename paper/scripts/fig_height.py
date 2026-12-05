@@ -28,10 +28,8 @@ for delta, ls, lab in ((+0.35, "-", "$\\delta>0$ (Shakti side): even plateaus = 
 for h0 in range(5):
     ph = "C" if h0 % 2 == 0 else "A"; ax.axvline(h0, color=COL[ph], lw=0.8, alpha=0.6)
     ax.text(h0, 1.68, ph if h0 < 4 else "C", ha="center", va="bottom", fontsize=8, color=COL[ph], fontweight="bold")
-for h0 in (0.5, 1.5, 2.5, 3.5): ax.axvline(h0, color=COL["M"], lw=0.8, ls=":", alpha=0.9)
-ax.text(1.5, 1.68, "M", ha="center", va="bottom", fontsize=8, color=COL["M"], fontweight="bold")
 ax.set_xlim(-0.25, 4.25); ax.set_ylim(-1.6, 1.62); ax.set_xticks(range(5)); ax.set_xlabel("coarse-grained height $\\bar h$ (mod 4)")
 ax.set_ylabel("$V(\\bar h)$ (schematic)"); ax.set_yticks([]); ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.27), ncol=2, frameon=False, fontsize=7.5)
-ax.set_title("(e) locking potential  $V=-u\\cos 2\\pi\\bar h-\\delta\\cos\\pi\\bar h$: integer heights = basketweave, half-integer = columnar", fontsize=8, loc="left", pad=14)
+ax.set_title("(e) locking potential  $V=-u\\cos 2\\pi\\bar h-\\delta\\cos\\pi\\bar h$ with $u>0$: minima at the integer (basketweave) plateaus", fontsize=8, loc="left", pad=14)
 save(fig, "fig3_height")
 print("ok")

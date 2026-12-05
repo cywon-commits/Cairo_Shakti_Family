@@ -1,0 +1,112 @@
+\documentclass[aps,prb,onecolumn,superscriptaddress,nofootinbib]{revtex4-2}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\newcommand{\Lp}{L3$'$}
+\begin{document}
+\title{Supplemental Material for ``One dimer manifold, many crystals: Charge order, height plateaus, and wall crystals in Cairo--Shakti artificial spin ice''}
+\author{Changyeon Won}
+\affiliation{Department of Physics, Kyung Hee University, Seoul 02447, Republic of Korea}
+\maketitle
+
+\section{Candidate pool}
+The pool used for all statements about ground states contains, on a $12\times12$ torus: (i) the crystals A, C, M, W, and \Lp, and the irregular ladder L3 found earlier by parallel tempering; (ii) their images under the operations of the pentagon chessboard that are not symmetries of the Cairo lattice (translation by one square and the point operations of the square lattice), which give among others the wall crystal WA made of the two A variants and a second layered crystal W2; (iii) 63 classes of axial stackings of basketweave bands and domino rows with periods up to six cells (X0--X62). After removal of symmetry-equivalent duplicates the pool holds about 70 crystals. None of the crystals of (ii) and (iii) is the lowest state at any point of the phase diagrams of the main text. The layered family is represented by all $2^6$ sequences $\{\tau_n\}$ on the same torus; all 64 are manifold states with the same $z=3$ charges.
+
+\section{Unbiased searches}
+Table~\ref{tab:search} lists the manifold-preserving annealing runs: 8 runs of 60 temperatures and 200 sweeps on $12\times4$ tori and 3 runs of 40 temperatures and 120 sweeps on $12\times12$ tori, from random manifold states. Where the pool minimum was not reached, 6 further runs with 150 temperatures and 800 sweeps were made on $12\times4$ tori. No run ended below the pool minimum (apart from differences of $10^{-12}$ and, at I4, the degeneracy of the layered family at the level of $6\times10^{-6}$). The pool minimum was reached at eight of the thirteen points. At the points where \Lp\ is the pool minimum (R6, R9, I1, I2) and at large $\mu$ in the A phase (R7) the annealing ended in higher states; the result there is that nothing lower than the pool was found, not an independent confirmation of the pool minimum.
+
+\begin{table}[h]
+\caption{Unbiased searches. Energies are per island, in K for realistic islands (R) and in $10^{-3}D/a^3$ for ideal needles (I). ``Best run'' is the lowest annealed energy relative to the pool minimum on either torus, including the long runs.}
+\label{tab:search}
+\begin{ruledtabular}
+\begin{tabular}{lcccccc}
+Point & $d$ & $\mu$ & Pool minimum & Next in pool & Best run & Reached\\
+\hline
+R1 & 0.105 & 1.00 & A & M $+5.3$ & 0 & yes\\
+R2 & 0.153 & 1.70 & A & \Lp\ $+4.2$ & 0 & yes\\
+R3 & 0.17 & 1.96 & W & C $+0.99$ & 0 & yes\\
+R4 & 0.20 & 2.42 & W & C $+1.36$ & 0 & yes\\
+R5 & 0.25 & 3.15 & W & C $+2.1$ & 0 & yes\\
+R6 & 0.155 & 0.80 & \Lp & L3 $+0.08$ & $+0.12$ & no\\
+R7 & 0.20 & 4.20 & A & W $+9.0$ & $+0.57$ & no\\
+R8 & 0.20 & 1.00 & W & C $+0.33$ & 0 & yes\\
+R9 & 0.16 & 1.30 & \Lp & L3 $+0.13$ & $+0.74$ & no\\
+I1 & 0.150 & -- & \Lp & L3 $+0.48$ & $+0.48$ & no\\
+I2 & 0.153 & -- & \Lp & L3 $+0.45$ & $+2.8$ & no\\
+I3 & 0.145 & -- & A & \Lp\ $+4.0$ & 0 & yes\\
+I4 & 0.20 & -- & C/W & \Lp\ $+41$ & 0 & yes\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\section{Far-field treatment for realistic islands}
+For pairs of stadium islands farther apart than $2.5a$ three treatments were compared: point dipoles at the island centers; two-charge needles with pole separation $\ell_e=(12\langle x^2\rangle)^{1/2}$; and the direct evaluation with the grid of point dipoles extended to $6a$. The two-charge form reproduces the direct evaluation within 0.5~K per island for all crystals. Point dipoles do not: they change $E_{\rm A}-E_{\rm C}$ at the Shakti point from $+16$~K to $-1.4$~K per island and $E_{\rm W}-E_{\rm C}$ from $-2.1$~K to $-6.5$~K. The reason is that the selection energies come entirely from pairs that do not share a vertex, and the layered family in particular only from pairs beyond $2.7a$, for which the long islands are not short compared with the distance. The zero-deformation energies of the realistic model are given in Table~\ref{tab:real}.
+
+\begin{table}[h]
+\caption{Energies of the crystals relative to the lowest one (K per island) for realistic islands of equal width and fixed gaps, $12\times4$ torus.}
+\label{tab:real}
+\begin{ruledtabular}
+\begin{tabular}{ccccccc}
+$d$ & $\mu$ & A & W & C & \Lp & M\\
+\hline
+0.105 & 1.00 & 0 & 56.5 & 56.6 & 21.3 & 5.3\\
+0.137 & 1.46 & 0 & 20.6 & 21.1 & 8.3 & 8.9\\
+0.153 & 1.70 & 0 & 8.6 & 9.3 & 4.2 & 10.8\\
+0.160 & 1.81 & 0 & 4.2 & 5.0 & 2.8 & 11.5\\
+0.170 & 1.96 & 1.1 & 0 & 1.0 & 2.6 & 13.7\\
+0.180 & 2.12 & 5.5 & 0 & 1.1 & 6.1 & 19.1\\
+0.200 & 2.42 & 11.9 & 0 & 1.4 & 11.7 & 27.4\\
+0.220 & 2.73 & 16.1 & 0 & 1.8 & 16.1 & 32.9\\
+0.250 & 3.15 & 18.1 & 0 & 2.1 & 21.4 & 35.9\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\section{Checks of the linear-response phase diagrams}
+\emph{Ideal needles.} Full energies of A, C, M, W, and \Lp\ were computed at 63 finite deformations ($d=0.137$--$0.25$; $\varepsilon$ up to 0.01, and comparable ranges of $\theta$ and $\eta$). The lowest crystal agrees with the linear estimate at all 63 points (A at 20, C or W at 24, M at 16, \Lp\ at 3).
+
+\emph{Realistic islands.} For nine boundaries the full energies were computed at 0.8 and 1.2 times the threshold $k^*$ of the main text; in all nine the lowest crystal is the undeformed ground state below and the predicted crystal above (Table~\ref{tab:thr}).
+
+\begin{table}[h]
+\caption{Thresholds confirmed by direct calculation for realistic islands. $\varepsilon$ and $\eta$ are dimensionless; $\theta$ is in radians.}
+\label{tab:thr}
+\begin{ruledtabular}
+\begin{tabular}{cccc}
+$d$ & Deformation & Transition & $k^*$\\
+\hline
+0.105 & $\theta$ & A $\to$ M & 0.0127\\
+0.137 & $\eta$ & A $\to$ M & 0.026\\
+0.160 & $\eta$ & A $\to$ \Lp & 0.018\\
+0.160 & $\theta$ & A $\to$ C & 0.0082\\
+0.200 & $\theta$ & W $\to$ C & 0.0019\\
+0.200 & $\varepsilon$ & W $\to$ A & 0.0094\\
+0.200 & $\eta$ & W $\to$ M & 0.052\\
+0.250 & $\theta$ & W $\to$ C & 0.0028\\
+0.250 & $\varepsilon$ & W $\to$ A & 0.0148\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\section{Thermal transition of A}
+Figure~\ref{fig:fss} shows the finite-size scaling for ideal needles at $d=0.145$ (parallel tempering with histogram reweighting, up to 5760 islands). The energy histogram is bimodal at the transition, with a latent heat of $8.3\times10^{-3}D/a^3$ per island and $T^*(\infty)=0.1149(3)\,D/a^3$. The specific-heat maximum grows as $N^{0.89(2)}$, slower than the volume, and the free-energy barrier between the two peaks stops growing for sizes of 16 cells and more. A first-order transition requires a barrier that grows with the linear size; the data therefore do not establish one, and they are equally consistent with a pseudo-first-order crossover. Larger sizes are needed.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{figs/figS1_fss.png}
+\caption{Finite-size scaling of the A transition, ideal needles, $d=0.145$.}
+\label{fig:fss}
+\end{figure}
+
+\section{Finite regions: a minimal model}
+To illustrate how a boundary can select a plateau we use a minimal model that is not the dipolar model of the main text: domino tilings of Aztec diamonds of order $n$ with an energy $-\delta$ ($+\delta$) for every block of two parallel dominoes on a plaquette of the first (second) class, i.e., the lattice version of the second term of the locking potential. The boundary of the Aztec diamond fixes the height along its edge. Figure~\ref{fig:aztec} shows that the basketweave class favored at $\delta=0$ alternates with the parity of $n$, and gives the values of $\delta$ needed to reverse it. These values are upper bounds, because they were obtained with a restricted set of moves. The model says nothing about the edges of real arrays, whose terminations need not fix the height.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\textwidth]{figs/figS2_aztec.pdf}
+\caption{Minimal plaquette model on Aztec diamonds: parity alternation of the selected basketweave class and the bias needed to reverse it (upper bounds).}
+\label{fig:aztec}
+\end{figure}
+
+\end{document}
