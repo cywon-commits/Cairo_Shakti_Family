@@ -65,5 +65,5 @@ for c, (name, d, s) in enumerate(cases):
     L = CairoLattice(8, 8, d=d); D = DimerMap(L, local_needle_coupling(L))
     draw_real(axs[0, c], L, D, s); axs[0, c].set_title(f"({'abc'[c]}) " + name, fontsize=9, pad=4, loc="left")
     draw_chess(axs[1, c], L, D, s); axs[1, c].set_title(f"({'def'[c]}) " + name.split(" ")[0] + " on the chessboard", fontsize=9, pad=4, loc="left")
-plt.subplots_adjust(hspace=0.16, wspace=0.08); save(fig, "fig2_ACW")
+plt.subplots_adjust(hspace=0.16, wspace=0.08); save(fig, "fig2_crystals")
 print("ok")

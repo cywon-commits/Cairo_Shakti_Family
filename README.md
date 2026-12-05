@@ -66,3 +66,22 @@ cells) is superseded by the ladder crystal L3′ for 0.1495 ≲ d ≲ 0.157 foun
 - Parallel-tempering checkpoints `cairo_asi/fss/pt_*.npz` (≈60 MB each): rerun `cairo_asi/run_all.sh`.
   `fss_analyze.py` and `fss_local.py` need them; the analysed results are in `fss_*.json`.
   `superstructure*.py` reads `fss/pt_d0.1500_n12_{A,C}_s1.npz` from the same campaign.
+
+
+## Revision of 2026-12-05
+
+The manuscript was rewritten (REVTeX 4.2): `paper/cairo_shakti.tex`, `paper/supplement.tex`, `paper/refs.bib`.
+The review and the point-by-point response are in `review/`. Earlier realistic-island results are superseded
+(see `cairo_asi/README.md`, last section).
+
+| Figure | Script (paper/scripts) | Data (cairo_asi) |
+|---|---|---|
+| 1, 2 | fig_lattice.py | cand_*.npy |
+| 3 | fig_height.py | - |
+| 4, 5 | fig_shapes.py | ideal_v2_resp.json |
+| 6 | fig_deform.py | ideal_v2_resp.json, ideal_v2_verify.json, real_resp_v2.json, real_verify_v2.json |
+| 7 | fig_layered.py | n6_needle_limit.json, v2_mu.json, dmu_verify_v2.json |
+| 8 | fig_dmu.py | v2_mu.json, dmu_verify_v2.json, n3_search.log |
+| S1 | (cairo_asi) fss plots | fss_d0.1450.png |
+| S2 | fig_aztec.py | aztec data |
+| Tables II, S1-S3 | - | n4_saccone.json, n3 logs, v2_real.json, real_verify_v2.json |

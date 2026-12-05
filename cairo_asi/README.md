@@ -443,3 +443,30 @@ positions, not FSS verdicts.
   boundary line T*(d) falls steeply: ~0.15 (0.140, continuous-looking at n = 12) -> 0.115 (0.145, first order)
   -> 0.086 (0.1475). The d = 0.150 superstructure must be checked on other commensurate sizes (n = 6, 18, 24) before
   it is called a phase.
+
+
+## 2026-12-05 revision: corrected far field and new calculations
+
+**The realistic-island results above this section are superseded.** `saccone_geometry.coupling_matrices` treats pairs beyond
+2.5a as point dipoles; the selection energies come from exactly those pairs, and the finite island length matters there.
+`real_far.full_J2` uses two-charge needles (pole separation sqrt(12<x^2>)) for far pairs (checked against a direct evaluation
+to 6a: within 0.5 K/island). Consequences at the Shakti point: E_A - E_C = +16 K (was -1.4), E_W - E_C = -2.1 K (was -6.5).
+
+| Script | What | Output |
+|---|---|---|
+| real_far.py | finite-length far field | (module) |
+| mu_model.py | point / two-charge lattice sums split into SS, LS, LL | (module) |
+| n1_chern.py | layered family of Chern et al. as tau sequences; chain couplings J1, J2, J3 | n1_chern_d0.250.json |
+| n2_variants.py, n2_axial.py | closure of the candidate pool (WA, W2, 63 axial classes) | n2_variants_n12.npz, n2_axial_n12.npz |
+| v2_scan.py | energies of the pool: ideal / real / mu modes | v2_ideal.json, v2_real.json, v2_mu.json |
+| ideal_v2.py | ideal responses and 63-point check incl. L3' | ideal_v2_resp.json, ideal_v2_verify.json |
+| real_resp_v2.py | realistic total responses and 9 boundary checks | real_resp_v2.json, real_verify_v2.json |
+| n3_search.py | unbiased manifold annealing at 13 points | n3_search.json, n3_search.log, n3_long.log |
+| n4_saccone.py | one-parameter comparison with Saccone et al. vertex populations | n4_saccone.json |
+| n5_random_field.py | sensitivity of the z3 splitting to island dimensions; wall energies | n5_random_field.json |
+| n6_needle_limit.py, wc_precise.py | J1(mu) versus needle length; W - C | n6_needle_limit.json |
+| dmu_verify_v2.py | 23 full realistic points in the (d, mu) plane | dmu_verify_v2.json |
+
+Main findings: ideal needles are exactly a Coulomb model of vertex charges (C and W degenerate); the layered family is an
+Ising chain with J1 proportional to (mu - mu0)^2 for finite islands; equal-width islands: A for d < 0.168, W beyond.
+`real_thresholds_v2.json` (vertex-only thresholds) is kept for reference but superseded by the total responses.

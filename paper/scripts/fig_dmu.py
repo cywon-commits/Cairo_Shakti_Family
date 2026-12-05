@@ -3,37 +3,30 @@ sys.path.insert(0, str(_H)); sys.path.insert(0, str(_CODE)); os.chdir(_CODE)   #
 import numpy as np, json
 from figstyle import *
 from matplotlib.colors import ListedColormap
-names = ["A", "C", "M", "W", "L3p"]
-S = {X: {float(k): v for k, v in json.load(open(f"lattice_sums_{X}.json")).items()} for X in ("A", "M", "W", "L3p")}
-def coef(X, d, key):
-    if X == "C": return 0.0
-    D = sorted(S[X]); return np.interp(d, D, [S[X][x][key] for x in D])
-def E(X, d, mu): return coef(X, d, "SS") + mu*coef(X, d, "LS") + mu*mu*coef(X, d, "LL")
-dg = np.linspace(0.137, 0.25, 400); mg = np.linspace(0.5, 4.5, 400)
-W = np.array([[int(np.argmin([E(X, d, mu) for X in names])) for d in dg] for mu in mg])
-fig, ax = plt.subplots(figsize=(4.9, 3.5))
-ax.pcolormesh(dg, mg, W, cmap=ListedColormap([FILL[X] for X in names]), vmin=-0.5, vmax=4.5, shading="auto", rasterized=True)
-# realistic fixed-gap islands
-from cand_response import CairoLattice4
-def area(L, w=100.0): return (L - w)*w + np.pi*(w/2)**2
-dd = np.linspace(0.137, 0.247, 12); mud = []
-for d in dd:
-    ref = CairoLattice4(2, 2, d); is34 = np.array([ref.vtype[ref.edges[k]].sum() == 7 for k in range(ref.N)]); sc = 472/ref.elen[is34].mean()
-    mud.append(area(ref.elen[~is34].mean()*sc - 44)/area(472 - 172))
-ax.plot(dd, mud, "k-", lw=1.8, label="realistic islands, fixed gaps")
-ax.axhline(2.0, color="k", ls="--", lw=1.1, label="ideal needles ($\\mu=2$)")
-pts = [(0.25, 1.33, "C"), (0.25, 1.77, "~"), (0.25, 2.30, "W"), (0.25, 3.01, "W"), (0.20, 1.17, "C"), (0.20, 1.57, "~"), (0.20, 2.04, "W"),
-       (0.25, 2.90, "W"), (0.20, 2.40, "W"), (0.175, 1.60, "W"), (0.175, 1.89, "W"), (0.20, 0.70, "W"), (0.20, 0.85, "W"),
-       (0.175, 2.30, "A"), (0.175, 2.70, "A"), (0.20, 2.60, "W"), (0.20, 3.00, "A"), (0.20, 3.40, "A"), (0.25, 3.20, "W"), (0.25, 3.60, "A"), (0.25, 4.00, "A"),
-       (0.150, 0.6, "L3p"), (0.150, 0.9, "A"), (0.150, 1.2, "A"), (0.155, 0.6, "L3p"), (0.155, 0.9, "L3p"), (0.155, 1.2, "A"), (0.155, 1.5, "A"),
-       (0.160, 0.6, "W"), (0.160, 0.9, "C"), (0.160, 1.2, "L3p"), (0.160, 1.5, "A"), (0.165, 0.7, "W"), (0.165, 1.0, "C"), (0.165, 1.3, "C")]
-for d, mu, w in pts: ax.plot(d, mu, "o", ms=4.6, mfc="white" if w == "~" else COL[w], mec="k", mew=0.6, clip_on=False, zorder=5)
-for txt, x, y, c in (("A", 0.152, 3.6, "A"), ("W", 0.222, 2.35, "W"), ("C", 0.222, 1.27, "C"), ("W", 0.222, 0.68, "W")):
-    ax.text(x, y, txt, fontsize=10, fontweight="bold", color=COL[c], ha="center", va="center")
-ax.annotate("L3$'$", xy=(0.1535, 0.72), xytext=(0.140, 1.05), fontsize=10, fontweight="bold", color=COL["L3p"], ha="left", va="center",
-            arrowprops=dict(arrowstyle="->", color=COL["L3p"], lw=1.0))
-ax.plot([], [], "o", ms=5, mfc="0.6", mec="k", label="realistic-island checks (colour = winner, white = W$|$C boundary)")
-ax.set_xlim(0.137, 0.25); ax.set_ylim(0.5, 4.5); ax.set_xlabel("$d$"); ax.set_ylabel("moment ratio $\\mu=m_{\\rm long}/m_{\\rm short}$")
-ax.legend(loc="upper center", fontsize=6.8, frameon=False, bbox_to_anchor=(0.5, -0.16), ncol=2)
-save(fig, "fig7_dmu")
-print("ok")
+M = json.load(open("v2_mu.json")); R = json.load(open("v2_real.json")); V = json.load(open("dmu_verify_v2.json")); N3 = json.load(open("n3_search.json"))
+D = np.array(sorted(float(k) for k in M)); keys = list(M[f"{D[0]:.4f}"]["needle"])
+S = {k: np.array([M[f"{d:.4f}"]["needle"][k] for d in D]) for k in keys}                      # (nd, 3)
+dg = np.linspace(D[0], D[-1], 300); mg = np.linspace(0.4, 5.6, 320)
+Sg = {k: np.array([np.interp(dg, D, S[k][:, c]) for c in range(3)]) for k in keys}            # (3, ng)
+cls = {"A": 0, "W": 1, "C": 1, "X0": 1, "L3p": 2}                                             # C and W: one (layered) family
+E = np.array([[Sg[k][0] + mu*Sg[k][1] + mu*mu*Sg[k][2] for k in keys] for mu in mg])          # (nm, nk, ng)
+win = np.argmin(E, axis=1); Wn = np.vectorize(lambda q: cls.get(keys[q], 3))(win)
+print("other candidates winning anywhere:", sorted({keys[q] for q in np.unique(win) if keys[q] not in cls}))
+fig, ax = plt.subplots(figsize=(3.4, 3.15))
+ax.pcolormesh(dg, mg, Wn, cmap=ListedColormap([FILL["A"], FILL["W"], FILL["L3p"], "0.8"]), vmin=-0.5, vmax=3.5, shading="auto", rasterized=True)
+a = Sg["W"] - Sg["C"]; mu0 = -a[1]/(2*a[2]); ok = (mu0 > 0.4) & (Wn[np.clip(np.searchsorted(mg, mu0), 0, len(mg) - 1), np.arange(len(dg))] == 1)
+ax.plot(dg[ok], mu0[ok], color=COL["C"], lw=1.2, ls=(0, (4, 2)))
+ax.plot(D, [R[f"{d:.4f}"]["mu"] for d in D], "k-", lw=1.5)
+for v in V.values():
+    w = v["winner"]; deg = {v["winner"], v["next"]} == {"W", "C"} and v["margin"] < 0.15
+    ax.plot(v["d"], v["mu"], "o", ms=4.2, mfc="white" if deg else COL["W" if w == "C" else w], mec="k", mew=0.6, zorder=5)
+for name, r in N3.items():
+    if r["model"] != "real" or name.endswith("_long"): continue
+    ax.plot(r["d"], r["12x12"]["mu"], "*", ms=8.5, mfc="white", mec="k", mew=0.8, zorder=6, clip_on=False)
+ax.text(0.133, 3.6, "A", fontsize=11, fontweight="bold", color=INK, ha="center"); ax.text(0.221, 1.15, "W", fontsize=11, fontweight="bold", color=INK, ha="center")
+ax.annotate("L3$'$", xy=(0.1545, 0.72), xytext=(0.118, 0.75), fontsize=10, fontweight="bold", color=INK, va="center", arrowprops=dict(arrowstyle="-", lw=0.7, color=INK))
+ax.text(0.237, 2.02, "W = C", fontsize=7, color=COL["C"], ha="center", va="bottom", rotation=11)
+ax.set_xlim(D[0], D[-1]); ax.set_ylim(0.4, 5.6); ax.set_xlabel("$d$"); ax.set_ylabel("moment ratio $\\mu=m_{\\rm long}/m_{\\rm short}$")
+hs = [plt.Line2D([], [], color="k", lw=1.5), plt.Line2D([], [], color=COL["C"], lw=1.2, ls=(0, (4, 2))), plt.Line2D([], [], marker="o", ls="", mfc="0.6", mec="k", ms=4.5), plt.Line2D([], [], marker="*", ls="", mfc="white", mec="k", ms=8.5)]
+fig.legend(hs, ["equal-width islands (fixed gaps)", "layered family degenerate", "full realistic islands (colour = winner)", "unbiased searches"], loc="lower center", ncol=2, frameon=False, fontsize=6.3, bbox_to_anchor=(0.5, 0.0), columnspacing=0.8, handlelength=1.8)
+plt.subplots_adjust(left=0.15, right=0.97, top=0.97, bottom=0.27); save(fig, "fig8_dmu"); print("ok")
